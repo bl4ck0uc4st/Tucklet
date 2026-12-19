@@ -39,6 +39,8 @@ Local builds use an ad hoc signature and have no Apple notarization. The build s
 | **Option-click** | Show all sections, including Always hide |
 | **Shift-click** | Use Tucklet’s shorter application menus for one reveal |
 | Right-click | Open quick actions, settings, timed reveals and Quit |
+| **Command + Q** in Tucklet | Close Tucklet’s windows and keep the menu bar icon, shortcuts and timers running |
+| **Quit Tucklet** in quick actions or About | Stop Tucklet and restore the full menu bar |
 | Reopen Tucklet in Finder | Show all icons and the settings window |
 | **Command + 1** through **Command + 5** in settings | Switch panes |
 

@@ -33,6 +33,24 @@ private final class CommandItem: NSMenuItem {
 }
 
 extension AppModel: NSMenuDelegate, NSWindowDelegate {
+    // Both menus must agree on ⌘Q, including during status menu tracking.
+    func addAppCommands(to menu: NSMenu) {
+        let dismiss = menu.addItem(withTitle: "Return to Menu Bar",
+                                   action: #selector(returnToMenuBar(_:)), keyEquivalent: "q")
+        dismiss.target = self
+        dismiss.keyEquivalentModifierMask = .command
+        let quit = menu.addItem(withTitle: "Quit Tucklet",
+                                action: #selector(NSApplication.terminate(_:)), keyEquivalent: "")
+        quit.target = NSApp
+    }
+
+    @objc private func returnToMenuBar(_ sender: NSMenuItem) {
+        // Leave icon rules, timers and the status item owned by the running app.
+        closeFinder()
+        tourPresented = false
+        settings?.close()
+    }
+
     func menuWillOpen(_ menu: NSMenu) { onMenu = true }
     func menuDidClose(_ menu: NSMenu) { onMenu = false }
     func makeMenu() -> NSMenu {
@@ -89,7 +107,7 @@ extension AppModel: NSMenuDelegate, NSWindowDelegate {
         }
         menu.addItem(.separator())
         add("Settings…", "gearshape", key: ",") { self.openSettings(.general) }
-        add("Quit Tucklet", key: "q") { NSApp.terminate(nil) }
+        addAppCommands(to: menu)
         return menu
     }
 

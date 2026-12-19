@@ -209,6 +209,12 @@ private final class ShortcutCapture: ObservableObject {
                 self.prompt = keys.isEmpty ? "Press keys…" : keys + "…"
                 return event
             case .keyDown:
+                // Pass the app's Return to Menu Bar command through the recorder.
+                if Shortcut.flags(event) == UInt32(cmdKey),
+                   event.charactersIgnoringModifiers?.lowercased() == "q" {
+                    self.stop()
+                    return event
+                }
                 guard !event.isARepeat else { return nil }
                 let code = Int(event.keyCode)
                 if code == kVK_Escape { self.stop() }

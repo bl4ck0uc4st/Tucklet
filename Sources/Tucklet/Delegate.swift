@@ -13,9 +13,14 @@ final class Delegate: NSObject, NSApplicationDelegate {
     let model = AppModel()
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.setActivationPolicy(.accessory)
+        NSApp.mainMenu = makeMainMenu()
+        model.start()
+    }
+
+    func makeMainMenu() -> NSMenu {
         let menu = NSMenu()
         let app = NSMenu()
-        app.addItem(withTitle: "Quit Tucklet", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        model.addAppCommands(to: app)
         let parent = NSMenuItem()
         parent.submenu = app
         menu.addItem(parent)
@@ -32,8 +37,7 @@ final class Delegate: NSObject, NSApplicationDelegate {
         let windowItem = NSMenuItem()
         windowItem.submenu = window
         menu.addItem(windowItem)
-        NSApp.mainMenu = menu
-        model.start()
+        return menu
     }
     func applicationDidBecomeActive(_ notification: Notification) { model.foreground() }
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>Tucklet</title>
+  <defs>
+    <linearGradient id="clay" gradientUnits="userSpaceOnUse" x1="396" y1="100" x2="628" y2="924">
+      <stop stop-color="#FF9464"/>
+      <stop offset=".51" stop-color="#F87947"/>
+      <stop offset="1" stop-color="#D65B36"/>
+    </linearGradient>
+    <radialGradient id="light" gradientUnits="userSpaceOnUse" cx="282" cy="98" r="658">
+      <stop stop-color="#FFDBAC" stop-opacity=".49"/>
+      <stop offset="1" stop-color="#FFAD7B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="edge" x1="0" x2="0" y1="0" y2="1">
+      <stop stop-color="#FFFFFF" stop-opacity=".51"/>
+      <stop offset=".27" stop-color="#FFFFFF" stop-opacity=".03"/>
+      <stop offset=".75" stop-color="#A82C0D" stop-opacity="0"/>
+      <stop offset="1" stop-color="#A82C0D" stop-opacity=".29"/>
+    </linearGradient>
+    <linearGradient id="return" gradientUnits="userSpaceOnUse" x1="338" y1="505" x2="486" y2="686">
+      <stop stop-color="#C85732"/>
+      <stop offset=".19" stop-color="#EF9670"/>
+      <stop offset=".48" stop-color="#FFD5B8"/>
+      <stop offset=".86" stop-color="#FFF1E6"/>
+      <stop offset="1" stop-color="#FFF9F6"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" x2="0" y1="0" y2="1">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#FFF8F2"/>
+    </linearGradient>
+    <filter id="tileShadow" x="-20%" y="-20%" width="140%" height="145%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="13" stdDeviation="16" flood-color="#37160F" flood-opacity=".28"/>
+    </filter>
+    <filter id="paperShadow" x="-25%" y="-25%" width="150%" height="155%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="1" dy="12" stdDeviation="13" flood-color="#932600" flood-opacity=".34"/>
+    </filter>
+    <path id="tile" d="M386 100H638 C728 100 773 100 819 121 C854 137 887 170 903 205 C924 251 924 296 924 386 V638 C924 728 924 773 903 819 C887 854 854 887 819 903 C773 924 728 924 638 924 H386 C296 924 251 924 205 903 C170 887 137 854 121 819 C100 773 100 728 100 638 V386 C100 296 100 251 121 205 C137 170 170 137 205 121 C251 100 296 100 386 100Z"/>
+  </defs>
+  <g id="Terracotta" filter="url(#tileShadow)">
+    <use xlink:href="#tile" fill="url(#clay)"/>
+    <use xlink:href="#tile" fill="url(#light)" stroke="url(#edge)" stroke-width="4"/>
+  </g>
+  <g id="Fold" filter="url(#paperShadow)">
+    <path id="Back" fill="url(#return)" d="M284 473 C262 495 262 529 284 551 L469 736 C490 757 524 757 545 736 C566 715 566 681 545 660 L359 473Z"/>
+    <path id="Front" fill="url(#paper)" d="M284 473 L469 288 C490 267 524 267 545 288 C566 309 566 343 545 364 L397 512 C360 549 329 568 293 557 C284 554 278 548 274 541 C262 521 263 494 284 473Z"/>
+    <rect id="Rail" x="642" y="274" width="104" height="476" rx="52" fill="url(#paper)"/>
+  </g>
+</svg>

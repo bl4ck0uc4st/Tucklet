@@ -3,7 +3,7 @@ import ServiceManagement
 
 private typealias Local<Value> = SwiftUI.State<Value>
 
-private extension Color {
+extension Color {
     init(hex: UInt32) {
         self.init(red: Double(hex >> 16) / 255, green: Double((hex >> 8) & 255) / 255, blue: Double(hex & 255) / 255)
     }
@@ -53,6 +53,16 @@ struct SettingsView: View {
         .background(paper).tint(clay)
         .font(.system(size: 13))
         .ignoresSafeArea()
+        .sheet(isPresented: $model.tourPresented) {
+            QuickTour(prefs: model.prefs) { chooseApps in
+                model.tourPresented = false
+                if chooseApps {
+                    model.tab = .apps
+                    model.reloadApps()
+                    model.scan()
+                }
+            }
+        }
     }
 
     private var navigation: some View {
@@ -117,6 +127,9 @@ struct SettingsView: View {
             Spacer()
             switch model.tab {
             case .general:
+                Button { model.tourPresented = true } label: {
+                    Label("Quick tour", systemImage: "questionmark.circle")
+                }.buttonStyle(.plain).foregroundStyle(.secondary).padding(.trailing, 6)
                 action(model.collapsed ? "Show icons" : "Hide icons", symbol: model.collapsed ? "eye" : "eye.slash") { model.toggle() }
             case .apps:
                 Button { model.openFinder() } label: { Label("Find an icon", systemImage: "magnifyingglass") }
@@ -479,7 +492,8 @@ struct SettingsView: View {
             Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 76, height: 76)
             VStack(alignment: .leading, spacing: 4) {
                 Text("Tucklet").font(.system(size: 22, weight: .bold, design: .rounded))
-                Text("Version 1.0.0  ·  Made for macOS").foregroundStyle(.secondary)
+                let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0.1"
+                Text("Version \(version)  ·  Made for macOS").foregroundStyle(.secondary)
             }
         }
         group {

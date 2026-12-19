@@ -6,6 +6,10 @@ A native Mac menu bar organizer. Click the fold to reveal your apps. Click again
 
 Tucklet is a single SwiftUI and AppKit app with no external package dependencies. It runs without a Dock icon and can start when you sign in.
 
+Practice the three main controls under **General → Quick tour**. The tour opens once on first launch and uses sample icons. Login launches stay quiet.
+
+You can also [download the offline demo](Design/Preview.html) and open it in a browser. Try the three layouts, find a sample icon or simulate a new login. Everything stays in that browser tab.
+
 <p align="center"><img src="Design/General.png" width="720" alt="Light appearance design for Tucklet’s General settings"></p>
 <p align="center"><em>General settings design in Figma. The shipping controls follow your Mac’s appearance.</em></p>
 

@@ -40,6 +40,7 @@ final class AppModel: NSObject, ObservableObject {
     @Published var pendingApps = Set<String>()
     @Published private var autoHold: String?
     @Published var tab: Pane = .general
+    @Published var tourPresented = false
 
     let status = StatusBarController()
     let engine = Visibility()
@@ -175,6 +176,7 @@ final class AppModel: NSObject, ObservableObject {
             checkForUpdates()
         }
         if firstRun || prefs.showSettingsAtLaunch == true { openSettings() }
+        if firstRun { tourPresented = true }
         // MenuBarAgent publishes positions asynchronously after login.
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) { [weak self] in
             guard let self, self.active else { return }

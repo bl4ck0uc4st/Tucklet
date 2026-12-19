@@ -121,6 +121,7 @@ extension AppModel: NSMenuDelegate, NSWindowDelegate {
     }
     func windowWillClose(_ notification: Notification) {
         if let window = notification.object as? NSWindow, window === settings {
+            tourPresented = false
             window.contentView = nil
             settings = nil
         }

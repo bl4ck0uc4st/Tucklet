@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Tucklet · Interactive preview</title>
+<style>
+:root{color-scheme:light;--desk:#ece5dc;--light:#fcf5ec;--ink:#2d2926;--sub:#70665e;--panel:#fff;--paper:#fcfaf5;--side:#f3eee6;--edge:#e4dbd1;--rule:#eee8df;--soft:#f2ede7;--peach:#f8dccc;--accent:#ab411e;--clay:#d65b36;--hero:linear-gradient(118deg,#fae7ce,#f9d6bf 63%,#efc1ac);--glass:#fffdfaf5;--shadow:0 22px 50px -18px #49291444,0 3px 10px #52322012,0 0 0 1px #64472830}
+:root.dark{color-scheme:dark;--desk:#201e1d;--light:#3d322a;--ink:#fff9f2;--sub:#c7bcb1;--panel:#353230;--paper:#2a2826;--side:#242221;--edge:#504942;--rule:#494340;--soft:#413c37;--peach:#603727;--accent:#ffab88;--clay:#e36e44;--hero:linear-gradient(118deg,#5f3828,#52362c 65%,#48322b);--glass:#292422f5;--shadow:0 22px 50px -15px #0007,0 0 0 1px #ffffff20}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:radial-gradient(ellipse at 65% 17%,var(--light),var(--desk) 77%);font:14px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.15px;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:24px 16px}
+button,select,input{font:inherit;color:inherit;letter-spacing:inherit}button{border:0;cursor:pointer;background:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:8px;padding:7px 10px}button:hover{background:var(--soft)}button:active{transform:translateY(1px)}:focus-visible{outline:3px solid var(--clay);outline-offset:2px}svg.i{height:17px;width:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round;flex:none;vertical-align:middle}
+[hidden]{display:none!important}.shell{width:min(760px,100%);min-width:0}.h,.top,.subnav,.row,.line,.main-heading,.tray,.results button,.foot,.context button,.finder-head{display:flex;align-items:center;gap:10px}.top,.row,.main-heading,.results button,.foot{justify-content:space-between}
+.top{font-size:12px;color:var(--sub);margin-bottom:16px;gap:6px}.top strong{color:var(--ink);font-size:13px}.top .h{gap:4px}.tool{font-size:12px;font-weight:500;padding:6px 8px}.top .tool:hover{background:var(--panel)}.window{display:grid;grid-template-columns:190px minmax(0,1fr);border-radius:22px;background:var(--paper);box-shadow:var(--shadow);overflow:hidden;min-height:540px}
+aside{display:flex;flex-direction:column;background:var(--side);border-right:1px solid var(--edge);padding:18px 13px 16px}.lights{display:flex;gap:8px;margin:0 7px 21px}.lights b{height:12px;width:12px;background:#ff6058;border-radius:50%;box-shadow:inset 0 0 0 1px #0001}.lights b:nth-child(2){background:#febd2e}.lights b:nth-child(3){background:#2ac840}.brand{font-size:22px;font-weight:700;letter-spacing:-.65px;display:flex;align-items:center;gap:7px;margin:0 0 20px 1px}.brand svg{width:44px;height:44px}
+nav{display:grid;gap:4px}nav button,.context button{justify-content:flex-start;font-weight:500;padding:9px 11px;gap:10px}nav button[aria-current=page],.results button.selected{color:var(--accent);background:var(--peach);font-weight:600}.account{margin-top:auto;display:grid;gap:10px}.account select{width:100%;background:var(--soft);box-shadow:none;height:32px}.line{font-size:12px;color:var(--sub);padding-left:9px;gap:7px}.line b{background:#549a75;height:7px;width:7px;border-radius:9px;flex:none}.line button{margin-left:auto;padding:4px}
+main{padding:26px 28px;min-width:0}.main-heading{height:34px;margin-bottom:16px}h1{font-size:25px;letter-spacing:-.6px;margin:0}h2{font-size:17px;letter-spacing:-.35px;margin:0}.pane{display:grid;gap:16px}.btn,select,.search,kbd{border-radius:8px;border:1px solid var(--edge);background:var(--panel);box-shadow:0 1px 2px #512d190d;font-size:13px}.btn{font-weight:500;color:var(--accent);height:30px}.btn:hover{background:var(--peach)}.btn svg.i{width:15px}
+.hero{border-radius:16px;background:var(--hero);min-height:133px;display:grid;align-content:center;justify-items:center;padding:16px 18px;gap:15px}.caption{font-size:13px;text-align:center;color:var(--sub);margin:0;line-height:1.32}.hero .caption{color:#74412e}.dark .hero .caption{color:#ffe4d8}.tray{height:46px;background:var(--glass);box-shadow:0 6px 16px #7b350d21,0 1px 2px #7b350d10;border-radius:28px;padding:0 18px;min-width:min(100%,404px);max-width:100%;justify-content:space-between;gap:12px}.tray .h{gap:12px}.tray button{padding:0}.tray .i{width:18px;height:18px}.tray time{white-space:nowrap;font-size:13px;font-weight:600}.tray #fold{background:var(--peach);color:var(--accent);height:29px;width:30px;flex:none}.tray #fold:hover{box-shadow:0 0 0 2px var(--clay)}#fold[aria-expanded=true] svg{transform:scaleX(-1)}#transient:empty{display:none}.tray .sample{position:relative;color:var(--sub);width:18px;height:26px}.tray .found{color:var(--accent);background:var(--peach);box-shadow:0 0 0 4px var(--peach)}#fixed{gap:13px}.tray .finder{height:26px}
+.group{padding:0 15px;background:var(--panel);border:1px solid var(--edge);border-radius:13px;min-width:0}.row{min-height:56px;font-weight:500}.row+.row{border-top:1px solid var(--rule)}.compact .row{min-height:50px}.row small,.note{display:block;color:var(--sub);font-size:12px;line-height:1.4;font-weight:400;margin:3px 0 0}.note{margin:0}.switch{appearance:none;border-radius:100px;width:34px;height:20px;background:#938d85;display:block;padding:2px;border:0;cursor:pointer;margin:0;flex:none}.switch:checked{background:var(--clay)}.switch:before{display:block;content:"";border-radius:100%;background:white;box-shadow:0 1px 2px #0003;width:16px;height:16px;transition:transform .14s}.switch:checked:before{transform:translateX(14px)}
+select{padding:3px 9px;min-width:112px;height:27px;cursor:pointer}kbd{font:500 13px -apple-system,BlinkMacSystemFont,sans-serif;min-width:23px;height:23px;display:inline-grid;place-items:center;padding:0 4px;background:var(--paper);border-radius:6px;box-shadow:0 1px var(--edge)}.keys{display:flex;gap:4px}.segments{display:flex;background:var(--soft);padding:3px;gap:2px;border-radius:9px}.segments button{flex:1;border-radius:6px;font-size:13px;padding:5px 8px;min-width:30px;white-space:nowrap}.segments button[aria-pressed=true]{background:var(--panel);box-shadow:0 1px 3px #0002;font-weight:500}.segments button:hover{color:var(--accent)}#symbols button{padding:2px 6px;height:24px}#symbols button[aria-pressed=true]{color:var(--accent)}
+#Apps{gap:14px}.subnav{justify-content:space-between}.search{flex:1;display:flex;align-items:center;gap:6px;padding:0 9px;min-width:0;height:31px;color:var(--sub)}.search input,.finder-head input{width:100%;min-width:0;flex:1;background:transparent;color:var(--ink);border:none;outline:none}.search:focus-within{border-color:var(--clay)}.sample-icon{display:grid;place-items:center;background:linear-gradient(160deg,var(--hi),var(--lo));color:white;width:28px;height:28px;border-radius:7px;box-shadow:0 1px 2px #0002}.subnav>label{font-size:13px;color:var(--sub)}.subnav select{min-width:90px}.empty{padding:18px;text-align:center;color:var(--sub)}.intro{padding:24px;background:var(--hero);border-radius:16px}.intro p,p.note{line-height:1.55}.intro p{margin:7px 0 0;font-size:13px}.intro button{margin-top:18px}.boxed{padding:18px 16px;line-height:1.5}.boxed p{margin:7px 0 0;color:var(--sub);font-size:13px}
+.tour{margin-top:24px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:var(--sub)}.tour strong{color:var(--ink);font-size:13px}.tour button{justify-content:flex-start;text-align:left;font-size:12px;font-weight:500;padding:8px}.tour button:hover{background:var(--paper)}.tour b{display:grid;place-items:center;border-radius:50%;width:22px;height:22px;background:var(--panel);font-size:12px;color:var(--accent);box-shadow:0 0 0 1px var(--edge);flex:none}.tour .done b{background:var(--clay);color:#fff}.tour span small{display:block;margin-top:3px;color:var(--sub);font-size:11px}.tour span{color:var(--ink)}
+.context{position:fixed;z-index:10;width:225px;padding:5px;background:var(--glass);border:1px solid var(--edge);border-radius:14px;box-shadow:var(--shadow);backdrop-filter:blur(18px);max-height:95vh;overflow:auto}.context button{width:100%;font-weight:400;font-size:13px;padding:7px 10px}.context button:hover,.context button:focus-visible{background:var(--peach);color:var(--accent)}hr{border:none;border-top:1px solid var(--edge);margin:4px 5px}
+dialog{width:min(465px,94vw);padding:0;color:var(--ink);background:var(--paper);border:1px solid var(--edge);border-radius:18px;box-shadow:var(--shadow)}dialog::backdrop{background:#35281936;backdrop-filter:blur(3px)}.finder-head,.foot{padding:0 18px;height:56px}.finder-head{border-bottom:1px solid var(--edge);color:var(--accent)}.finder-head input{font-size:19px}.finder-head button{padding:4px}.results{padding:9px;min-height:268px}.results button{width:100%;height:40px;margin-bottom:2px;font-weight:500}.results small,.foot{font-size:12px;color:var(--sub)}.foot{height:38px;border-top:1px solid var(--edge)}.foot kbd,.finder-head kbd{font-size:11px;height:18px;min-width:19px}
+@media(max-width:790px){.window{grid-template-columns:158px minmax(0,1fr)}main{padding:22px 18px}.hero{padding:16px 12px}.tray,.tray .h,#fixed{gap:8px}.tray{padding:0 12px}.line{padding-left:4px}.tour{gap:2px}.tour button{padding:7px 4px}.tray time{font-size:12px}}
+@media(max-width:690px){body{display:block;padding:16px 10px}.shell{margin:auto}.window{display:block;border-radius:17px}aside{padding:8px 12px 10px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;border:0;border-bottom:1px solid var(--edge)}.brand{margin:0;font-size:18px}.brand svg{width:34px;height:34px}.lights,.top .explain,.tour>strong{display:none}nav{grid-row:2;grid-column:1/-1;display:flex;gap:3px;justify-content:space-between}nav button{flex:1;flex-direction:column;padding:6px 3px;font-size:11px;gap:5px}.account{margin:0;display:flex;gap:5px}.account select{width:98px;height:27px;min-width:0;font-size:12px}.line{padding:0;gap:4px}.top{margin-bottom:10px}.tool{padding:6px}.tour{margin-top:15px;align-items:flex-start}.tour button{align-items:flex-start;gap:5px}.row{font-size:13px}.row small{font-size:11px}.group{padding:0 12px}.tray{min-width:min(100%,390px)}.tray .h,#fixed{gap:7px}h1{font-size:23px}.row small{max-width:255px}.caption{font-size:12px}main{padding:18px 14px}.hero{min-height:120px}.tray time{font-size:11px}.tour span small{font-size:10px}}
+@media(max-width:485px){.tray{gap:6px;padding:0 8px}.tray .i{width:15px;height:15px}.tray .sample{width:15px}.tray .h,#fixed{gap:6px}.tray time,.tray .power{display:none}.line span{display:none}.tool span{display:none}.tour button{flex:1;font-size:11px}.tour b{width:17px;height:17px;font-size:10px}.tour small{line-height:1.3}.subnav .h{gap:4px}.subnav select{min-width:0;max-width:86px}.subnav>label{font-size:11px}.segments button{min-width:24px}#symbols button{padding:3px}.row{gap:6px;min-height:64px}.switch{align-self:center}.row small{margin-right:6px}.row select{min-width:98px}.main-heading .btn{font-size:12px}.brand{gap:4px}.hero{padding:14px 7px}.finder-head{height:50px}.tour button{padding:6px 1px}}
+@media(max-width:350px){.tray .finder{display:none}.account select{width:85px}nav button{font-size:10px}.tour{flex-direction:column}.tour span small{display:inline;margin-left:4px}.top .tool{padding:5px}.row span{max-width:144px}.row select{min-width:85px;max-width:100px}.hero{padding-inline:3px}main{padding:14px 10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+<div class="top"><div><strong>Offline preview</strong><span class="explain"> · Changes stay in this demo.</span></div><div class="h"><button class="tool finder" aria-label="Find an icon"><i data-i="search"></i>Find an icon</button><button class="tool" id="theme" aria-label="Switch theme"></button><button class="tool" id="reset"><i data-i="reset"></i>Reset</button></div></div>
+<div class="window">
+<aside>
+<div class="lights" aria-hidden="true"><b></b><b></b><b></b></div>
+<div class="brand"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>Tucklet</title>
+  <defs>
+    <linearGradient id="clay" gradientUnits="userSpaceOnUse" x1="396" y1="100" x2="628" y2="924">
+      <stop stop-color="#FF9464"/>
+      <stop offset=".51" stop-color="#F87947"/>
+      <stop offset="1" stop-color="#D65B36"/>
+    </linearGradient>
+    <radialGradient id="light" gradientUnits="userSpaceOnUse" cx="282" cy="98" r="658">
+      <stop stop-color="#FFDBAC" stop-opacity=".49"/>
+      <stop offset="1" stop-color="#FFAD7B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="edge" x1="0" x2="0" y1="0" y2="1">
+      <stop stop-color="#FFFFFF" stop-opacity=".51"/>
+      <stop offset=".27" stop-color="#FFFFFF" stop-opacity=".03"/>
+      <stop offset=".75" stop-color="#A82C0D" stop-opacity="0"/>
+      <stop offset="1" stop-color="#A82C0D" stop-opacity=".29"/>
+    </linearGradient>
+    <linearGradient id="return" gradientUnits="userSpaceOnUse" x1="338" y1="505" x2="486" y2="686">
+      <stop stop-color="#C85732"/>
+      <stop offset=".19" stop-color="#EF9670"/>
+      <stop offset=".48" stop-color="#FFD5B8"/>
+      <stop offset=".86" stop-color="#FFF1E6"/>
+      <stop offset="1" stop-color="#FFF9F6"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" x2="0" y1="0" y2="1">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#FFF8F2"/>
+    </linearGradient>
+    <filter id="tileShadow" x="-20%" y="-20%" width="140%" height="145%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="13" stdDeviation="16" flood-color="#37160F" flood-opacity=".28"/>
+    </filter>
+    <filter id="paperShadow" x="-25%" y="-25%" width="150%" height="155%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="1" dy="12" stdDeviation="13" flood-color="#932600" flood-opacity=".34"/>
+    </filter>
+    <path id="tile" d="M386 100H638 C728 100 773 100 819 121 C854 137 887 170 903 205 C924 251 924 296 924 386 V638 C924 728 924 773 903 819 C887 854 854 887 819 903 C773 924 728 924 638 924 H386 C296 924 251 924 205 903 C170 887 137 854 121 819 C100 773 100 728 100 638 V386 C100 296 100 251 121 205 C137 170 170 137 205 121 C251 100 296 100 386 100Z"/>
+  </defs>
+  <g id="Terracotta" filter="url(#tileShadow)">
+    <use xlink:href="#tile" fill="url(#clay)"/>
+    <use xlink:href="#tile" fill="url(#light)" stroke="url(#edge)" stroke-width="4"/>
+  </g>
+  <g id="Fold" filter="url(#paperShadow)">
+    <path id="Back" fill="url(#return)" d="M284 473 C262 495 262 529 284 551 L469 736 C490 757 524 757 545 736 C566 715 566 681 545 660 L359 473Z"/>
+    <path id="Front" fill="url(#paper)" d="M284 473 L469 288 C490 267 524 267 545 288 C566 309 566 343 545 364 L397 512 C360 549 329 568 293 557 C284 554 278 548 274 541 C262 521 263 494 284 473Z"/>
+    <rect id="Rail" x="642" y="274" width="104" height="476" rx="52" fill="url(#paper)"/>
+  </g>
+</svg>
+ Tucklet</div>
+<nav aria-label="Settings"></nav>
+<div class="account"><select id="layout" aria-label="Active profile"></select><div class="line"><b></b><span id="status">Icons hidden</span><button id="more" title="Quick actions" aria-label="Quick actions" aria-haspopup="true"><i data-i="more"></i></button></div></div>
+</aside>
+<main>
+<header class="main-heading"><h1>General</h1><button class="btn" id="action"></button></header>
+<section class="pane" id="General">
+<div class="hero">
+<div class="tray" aria-label="Simulated menu bar" id="tray">
+<div id="transient" class="h"></div>
+<button id="fold" title="Click to toggle, right-click for options, or Option-click to show all" aria-haspopup="true"></button>
+<div class="h" id="fixed"></div>
+<div class="h"><i data-i="wifi"></i><span class="power"><i data-i="battery"></i></span><button class="finder" aria-label="Find an icon"><i data-i="search"></i></button><time>9:41 AM</time></div>
+</div>
+<p class="caption" id="hint" aria-live="polite">Click the fold to reveal icons. Right-click for options.</p>
+</div>
+<div class="group">
+<label class="row"><span>Launch at login<small>Open Tucklet when you sign in.</small></span><input class="switch" id="login" type="checkbox" checked></label>
+<label class="row"><span>Hide icons at launch<small>Apply your active layout as soon as Tucklet starts.</small></span><input class="switch" id="start" type="checkbox" checked></label>
+<label class="row"><span>Auto-hide<small>Hide icons again after you reveal them.</small></span><select id="delay"><option value="5">5 seconds</option><option value="15" selected>15 seconds</option><option value="30">30 seconds</option><option value="60">1 minute</option><option value="0">Never</option></select></label>
+</div>
+<div class="group compact"><div class="row">Toggle shortcut<span class="keys" aria-label="Control Option H"><kbd>⌃</kbd><kbd>⌥</kbd><kbd>H</kbd></span></div><div class="row">Menu bar icon<div class="segments" id="symbols" aria-label="Menu bar icon style"></div></div></div>
+</section>
+<section class="pane" id="Apps" hidden>
+<div class="segments" id="profiles" aria-label="Profiles"></div>
+<div class="subnav"><label class="search"><i data-i="search"></i><input id="appFilter" type="search" placeholder="Search apps" aria-label="Search apps"></label><label class="h">New apps<select id="newApp"><option>Hide</option><option>Keep</option><option>Ask me</option></select></label></div>
+<div class="group compact" id="appRows"></div>
+<p class="note">Keep leaves an icon visible. Hide reveals it on click. Always hide waits for Option-click or Find an icon.</p>
+</section>
+<section class="pane" id="Gestures" hidden>
+<div class="intro"><h2>Try the fold</h2><p>These shortcuts work on the sample bar in General.</p><button class="btn" data-tab="General">Go to General</button></div>
+<div class="group"><label class="row"><span>Reveal on hover<small>Rest the pointer over the fold for a moment.</small></span><input type="checkbox" class="switch" id="hover"></label>
+<label class="row"><span>Hide when the pointer leaves<small>Collapse the icons when you leave the sample bar.</small></span><input type="checkbox" class="switch" id="leave"></label>
+<label class="row"><span>Scroll to reveal<small>Scroll over the sample bar to show hidden apps.</small></span><input type="checkbox" class="switch" id="scroll"></label></div>
+</section>
+<section class="pane" id="Presenting" hidden>
+<div class="intro"><h2>Keep the focus on your presentation</h2><p>Hide sample app icons while presenting. Mark any apps that should stay hidden even when you reveal the others.</p></div><div class="group compact" id="privateRows"></div>
+</section>
+<section class="pane" id="About" hidden>
+<div class="intro"><h2>Tucklet for Mac</h2><p>Choose which apps stay in view and bring the rest back with a click.</p></div><div class="group boxed"><h2>About this preview</h2><p>All six apps are examples. The sample menu bar, login options and shortcuts work only inside this page. Nothing is installed or changed on your Mac. Reloading clears the demo.</p></div><div class="group boxed"><h2>Try startup behavior</h2><p>Change the two startup switches in General, then use this button to simulate signing in.</p><button class="btn" id="simulate" style="margin-top:14px">Simulate login</button></div>
+</section>
+</main>
+</div>
+<div class="tour" aria-label="Interactive three-step tutorial"><strong>Try the fold</strong>
+<button data-step="1"><b>1</b><span>Click<small>Toggle icons</small></span></button>
+<button data-step="2"><b>2</b><span>Right-click<small>Open quick actions</small></span></button>
+<button data-step="3"><b>3</b><span>Option-click<small>Show all icons</small></span></button></div>
+</div>
+<div class="context" id="menu" hidden aria-label="Quick actions"><button data-cmd="toggle">Show icons</button><button data-cmd="all">Show all icons</button><button data-cmd="minute">Show all for 1 minute</button><hr><button data-cmd="find">Find an icon…</button><button data-tab="Apps">Manage apps…</button><button data-tab="General">Settings…</button></div>
+<dialog id="finder" aria-label="Icon finder"><div class="finder-head"><i data-i="search"></i><input type="search" id="query" placeholder="Find an icon" aria-label="Find an icon" autocomplete="off"><button title="Close" aria-label="Close" id="dismiss"><kbd>esc</kbd></button></div><div class="results" id="results"></div><div class="foot"><span id="count"></span><span><kbd>↑</kbd> <kbd>↓</kbd> Move　<kbd>↩</kbd> Reveal for 12s</span></div></dialog>
+<script>
+"use strict";
+const paths={
+General:"M5 3v6m0 4v8M2 10h6m4-7v12m0 4v2m-3-4h6m4-14v3m0 4v11m-3-13h6",
+Apps:"M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
+Gestures:"M3 3l7 18 2-8 8-3zM13 13l7 7",
+Presenting:"M4 3h16q2 0 2 2v11H2V5q0-2 2-2zM12 16v5m-5 0h10",
+About:"M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M12 11v6m0-10v.5",
+more:"M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M8 12v.2m4-.2v.2m4-.2v.2",
+cloud:"M6 19a5 5 0 0 1-.7-10 7 7 0 0 1 13.2 1 4.5 4.5 0 0 1-.1 9z",
+calendar:"M3 5h18v16H3zM3 10h18M8 3v4m8-4v4m-8 8h2m4 0h2",
+music:"M9 18V6l11-3v12M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0m11-3a3 3 0 1 1-6 0 3 3 0 0 1 6 0",
+chat:"M4 16a9 9 0 1 1 4 4l-6 2z",mail:"M2 5h20v14H2zM2 6l10 8L22 6",
+key:"M12 12a6 6 0 1 1-10 4 6 6 0 0 1 10-4L21 3m-4 4 3 3m-1-5 2 2",
+wifi:"M1 8q11-9 22 0M5 12q7-6 14 0M8.5 15.5q3.5-3 7 0M12 19v.3",
+battery:"M2 6h17v12H2zM22 10v4M5 9h10v6H5z",
+search:"M17 10A7 7 0 1 1 3 10a7 7 0 1 1 14 0m-2 5 6 6",
+reset:"M3 11a9 9 0 1 1 2 7M3 4v7h7",moon:"M21 15A10 10 0 0 1 9 3a10 10 0 1 0 12 12",
+sun:"M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1",
+fold:"M11 5l-7 7 7 7M19 4v16",arrow:"M11 5l-7 7 7 7M4 12h16",chevron:"M16 5l-7 7 7 7",
+dots:"M6 12a2 2 0 1 1-4 0 2 2 0 0 1 4 0M13 12h.2m6.8 0h.2",line:"M7 20 17 4"
+};
+const $=id=>document.getElementById(id), all=q=>[...document.querySelectorAll(q)];
+const icon=k=>'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[k]+'"/></svg>';
+const apps=[["Nimbus Drive","cloud","#62b2fb","#3265c5"],["Daymark","calendar","#ff9c62","#f45a48"],["Tempo","music","#ad8df2","#7451cd"],["Chatter","chat","#5ecfb5","#1c9172"],["Postbox","mail","#7991bf","#465579"],["Keyring","key","#dbab51","#b46f29"]];
+const ids=apps.map((_,i)=>i), names=["Everyday","Work","Personal"], rules=["Keep","Hide","Always hide"];
+const initial=()=>({profile:0,modes:[[0,0,1,1,1,2],[0,0,2,1,0,2],[1,1,0,0,2,2]],privacy:[false,false,false,true,true,true],present:false,mode:"closed",focus:-1,glyph:"fold",delay:15});
+function visible(s){
+ return ids.filter(i=>{
+   if(s.present&&(s.mode==="closed"||s.privacy[i]))return false;
+   const rule=s.modes[s.profile][i];
+   return rule===0||s.mode==="all"||(s.mode==="open"&&rule===1)||s.focus===i;
+ });
+}
+function matches(s,q){return ids.filter(i=>(apps[i][0]+" "+rules[s.modes[s.profile][i]]).toLowerCase().includes(q.trim().toLowerCase()))}
+function duration(s,override){return s.mode==="closed"?0:s.focus>=0?12:override??s.delay}
+let state=initial(),tab="General",timer,hoverTimer,selection=0,found=[],dark=matchMedia("(prefers-color-scheme:dark)").matches;
+const badge=i=>'<span class="h"><span class="sample-icon" style="--hi:'+apps[i][2]+';--lo:'+apps[i][3]+'">'+icon(apps[i][1])+'</span>'+apps[i][0]+'</span>';
+all("[data-i]").forEach(n=>n.outerHTML=icon(n.dataset.i));
+document.querySelector("nav").innerHTML=["General","Apps","Gestures","Presenting","About"].map(t=>'<button data-tab="'+t+'">'+icon(t)+t+'</button>').join("");
+$("layout").innerHTML=names.map((n,i)=>'<option value="'+i+'">'+n+'</option>').join("");
+$("profiles").innerHTML=names.map((n,i)=>'<button data-profile="'+i+'">'+n+'</button>').join("");
+$("symbols").innerHTML=["fold","arrow","chevron","dots","line"].map(k=>'<button aria-label="'+k+'" title="'+k+'" data-shape="'+k+'">'+icon(k)+'</button>').join("");
+function appearance(){document.documentElement.classList.toggle("dark",dark);$("theme").innerHTML=icon(dark?"sun":"moon")+"<span>"+(dark?"Light":"Dark")+"</span>"}
+function rows(){
+ const list=matches(state,$("appFilter").value);
+ $("appRows").innerHTML=list.map(i=>'<label class="row">'+badge(i)+'<select aria-label="'+apps[i][0]+' visibility" data-rule="'+i+'">'+rules.map((n,j)=>'<option value="'+j+'" '+(state.modes[state.profile][i]===j?"selected":"")+'>'+n+'</option>').join("")+'</select></label>').join("")||'<div class="empty">No matching apps</div>';
+ $("privateRows").innerHTML=ids.map(i=>'<label class="row">'+badge(i)+'<input type="checkbox" class="switch" data-private="'+i+'" '+(state.privacy[i]?"checked":"")+'></label>').join("");
+}
+function render(note){
+ const closed=state.mode==="closed",label=closed?"Show icons":"Hide icons";
+ $("action").innerHTML=tab==="Apps"?icon("search")+"Find an icon":tab==="Presenting"?(state.present?"Stop presenting":"Start presenting"):icon(state.glyph)+label;
+ $("action").hidden=!["General","Apps","Presenting"].includes(tab);
+ $("fold").innerHTML=icon(state.glyph);$("fold").setAttribute("aria-label",label);$("fold").setAttribute("aria-expanded",!closed);
+ $("status").textContent=state.present?"Presenting":closed?"Icons hidden":state.mode==="all"?"All icons shown":"Icons shown";
+ $("menu").querySelector("button").textContent=label;
+ $("layout").value=state.profile;
+ all("[data-profile]").forEach(n=>n.setAttribute("aria-pressed",+n.dataset.profile===state.profile));
+ all("[data-shape]").forEach(n=>n.setAttribute("aria-pressed",n.dataset.shape===state.glyph));
+ for(const [id,fixed] of [["fixed",true],["transient",false]]){
+  $(id).innerHTML=visible(state).filter(i=>(state.modes[state.profile][i]===0)===fixed).map(i=>'<button class="sample '+(state.focus===i?"found":"")+'" data-sample="'+i+'" title="'+apps[i][0]+'" aria-label="'+apps[i][0]+'">'+icon(apps[i][1])+'</button>').join("");
+ }
+ $("hint").textContent=note||(state.focus>=0?apps[state.focus][0]+" revealed for 12 seconds. Esc to hide.":state.present?"Presenting · Private apps stay hidden.":closed?"Click the fold to reveal icons. Right-click for options.":state.mode==="all"?"All six apps are visible. Click the fold to hide them.":"Click again to hide icons. Option-click to show all.");
+}
+function change(mode,focus=-1,seconds,note){
+ clearTimeout(timer);clearTimeout(hoverTimer);state.mode=mode;state.focus=focus;render(note);
+ const t=duration(state,seconds);if(t)timer=setTimeout(()=>change("closed"),t*1000);
+}
+function go(t){
+ tab=t;closeMenu();document.querySelector("h1").textContent=t;all(".pane").forEach(n=>n.hidden=n.id!==t);
+ all("nav button").forEach(n=>n.setAttribute("aria-current",n.dataset.tab===t?"page":"false"));rows();render()
+}
+function profile(i){state.profile=i;rows();change("closed")}
+function tour(i){const n=document.querySelector('[data-step="'+i+'"]');n.classList.add("done");n.querySelector("b").textContent="✓"}
+function toggle(forceAll=false){tour(forceAll?3:1);change(forceAll?"all":state.mode==="closed"?"open":"closed")}
+function closeMenu(){$("menu").hidden=true}
+function menu(target){
+ tour(2);const m=$("menu");m.hidden=false;const rect=target.getBoundingClientRect();
+ m.style.left=Math.max(8,Math.min(innerWidth-m.offsetWidth-8,rect.left))+"px";
+ m.style.top=Math.max(8,rect.bottom+m.offsetHeight+8<innerHeight?rect.bottom+6:rect.top-m.offsetHeight-6)+"px";
+ m.querySelector("button").focus({preventScroll:true});
+}
+function list(){
+ found=matches(state,$("query").value);if(selection>=found.length)selection=0;
+ $("count").textContent=found.length+" icon"+(found.length===1?"":"s");
+ $("results").innerHTML=found.map((i,j)=>'<button class="'+(j===selection?"selected":"")+'" data-find="'+i+'">'+badge(i)+'<small>'+rules[state.modes[state.profile][i]]+(j===selection?"　↩":"")+'</small></button>').join("")||'<div class="empty">No matching icons</div>';
+}
+function find(){closeMenu();selection=0;$("query").value="";list();$("finder").showModal();$("query").focus()}
+function choose(i,e){
+ if(i==null)return;$("finder").close();
+ if(e.metaKey||e.altKey){state.modes[state.profile][i]=e.altKey?2:0;go("Apps");change("closed");return}
+ go("General");if(state.present&&state.privacy[i])change("closed",-1,0,apps[i][0]+" is hidden while presenting.");else change("peek",i);
+}
+document.addEventListener("click",e=>{
+ const n=e.target.closest("button");
+ if(n?.id!=="more")closeMenu();
+ if(!n){if(e.target===$("finder"))$("finder").close();return}
+ const a=n.dataset;
+ if(a.tab)return go(a.tab);
+ if(a.step){go("General");if(a.step==="2")return menu($("fold"));if(a.step==="3")state.present=false;return toggle(a.step==="3")}
+ if(a.profile!==undefined)return profile(+a.profile);
+ if(a.shape){state.glyph=a.shape;return render()}
+ if(a.find!==undefined)return choose(+a.find,e);
+ if(a.sample!==undefined)return render(apps[+a.sample][0]+" · Sample icon");
+ if(n.classList.contains("finder")||a.cmd==="find")return find();
+ if(a.cmd){go("General");if(a.cmd==="toggle")toggle();else change("all",-1,a.cmd==="minute"?60:undefined);return}
+ switch(n.id){
+ case "action":if(tab==="Apps")find();else if(tab==="Presenting"){state.present=!state.present;go("General");change("closed")}else toggle(e.altKey);break;
+ case "fold":if(e.ctrlKey)menu(n);else toggle(e.altKey);break;
+ case "more":if($("menu").hidden)menu(n);else closeMenu();break;
+ case "theme":dark=!dark;appearance();break;
+ case "dismiss":$("finder").close();break;
+ case "simulate":go("General");change($("login").checked&&$("start").checked?"closed":"all",-1,0,$("login").checked?"Login simulated. Your startup settings were applied.":"Launch at login is off. All sample icons are visible.");break;
+ case "reset":state=initial();all("input,select").forEach(x=>{if(x.type==="checkbox")x.checked=x.defaultChecked;else if(x.tagName==="SELECT")x.selectedIndex=0;else x.value=""});$("delay").value="15";all("[data-step]").forEach(x=>{x.classList.remove("done");x.querySelector("b").textContent=x.dataset.step});dark=matchMedia("(prefers-color-scheme:dark)").matches;appearance();go("General");change("closed");break;
+ }
+});
+$("fold").oncontextmenu=e=>{e.preventDefault();menu($("fold"))};
+$("fold").onmouseenter=()=>{if($("hover").checked&&state.mode==="closed")hoverTimer=setTimeout(()=>change("open"),350)};
+$("fold").onmouseleave=()=>clearTimeout(hoverTimer);
+$("tray").onmouseleave=()=>{if($("leave").checked&&$("menu").hidden)change("closed")};
+$("tray").onwheel=e=>{if($("scroll").checked){e.preventDefault();change("open")}};
+$("appFilter").oninput=rows;$("query").oninput=()=>{selection=0;list()};
+document.addEventListener("change",e=>{
+ const n=e.target;
+ if(n.id==="layout")profile(+n.value);
+ if(n.id==="delay"){state.delay=+n.value;change(state.mode,state.focus)}
+ if(n.dataset.rule!==undefined){state.modes[state.profile][+n.dataset.rule]=+n.value;render()}
+ if(n.dataset.private!==undefined)state.privacy[+n.dataset.private]=n.checked;
+});
+document.addEventListener("keydown",e=>{
+ if($("finder").open){
+   if(["ArrowDown","ArrowUp"].includes(e.key)&&found.length){e.preventDefault();selection=(selection+(e.key==="ArrowDown"?1:-1)+found.length)%found.length;list();$("query").focus()}
+   if(e.key==="Enter"&&e.target===$("query")){e.preventDefault();choose(found[selection],e)}
+   if(e.key==="Escape"){e.preventDefault();$("finder").close()}
+   return;
+ }
+ if(e.key==="Escape"){if(!$("menu").hidden){closeMenu();$("fold").focus()}else change("closed")}
+ if(e.ctrlKey&&e.altKey&&e.code==="KeyH"){e.preventDefault();go("General");toggle()}
+ if(e.key==="ContextMenu"&&e.target===$("fold")){e.preventDefault();menu($("fold"))}
+});
+window.addEventListener("resize",closeMenu);appearance();go("General");
+</script></body></html>
